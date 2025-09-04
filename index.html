@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gous Basha | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --text: #f5f5f5;
+      --muted: #aaa;
+      --accent: #4da3ff;
+      --card: #1c1c1c;
+      --shadow: rgba(0, 0, 0, 0.25);
+    }
+    body.light {
+      --bg: #f5f5f5;
+      --text: #0f0f0f;
+      --muted: #555;
+      --accent: #0077ff;
+      --card: #fff;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--card);
+      box-shadow: 0 2px 6px var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 { font-size: 1.4rem; }
+    nav a { margin: 0 1rem; font-weight: bold; }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .btn:hover { opacity: 0.8; }
+    .btn.ghost {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    .pfp {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .pfp img { width: 100%; height: 100%; object-fit: cover; }
+    .hero h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .hero p { max-width: 600px; margin: 0 auto 1rem; color: var(--muted); }
+    section { padding: 3rem 1rem; max-width: 1100px; margin: auto; }
+    h3 { font-size: 1.6rem; margin-bottom: 1rem; }
+    .skills, .projects, .socials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    .skill, .project, .social {
+      background: var(--card);
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: 0.3s;
+    }
+    .skill:hover, .project:hover, .social:hover {
+      transform: translateY(-5px);
+    }
+    .skill img, .social img {
+      width: 40px; height: 40px; margin-bottom: 0.5rem;
+    }
+    .filters { text-align: center; margin-bottom: 1rem; }
+    .filters button {
+      background: var(--card);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      margin: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .filters button:hover { background: var(--accent); color: #fff; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--card);
+      margin-top: 2rem;
+    }
+    /* Animations */
+    .reveal { opacity: 0; transform: translateY(40px); transition: 0.6s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <h1>Hariharan</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="btn ghost" id="themeToggle">Toggle Theme</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero reveal" id="about">
+    <div class="pfp">
+      <img src="hari.jpg" alt="My Photo">
+    </div>
+    <h2>Hello, I'm <span style="color:var(--accent);">Hariharan</span></h2>
+    <p>AI Student · Web Developer · Tech Enthusiast. I build smooth and professional apps, focusing on user-friendly design and performance.</p>
+    <a href="Fresher_CV_Hariharan.docx" download class="btn">Download CV</a>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <h3>Skills</h3>
+    <div class="skills">
+      <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"><p>HTML</p></div>
+      <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"><p>CSS</p></div>
+      <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS"><p>JavaScript</p></div>
+      <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"><p>Python</p></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <h3>Projects</h3>
+    <div class="filters">
+      <button data-filter="all">All</button>
+      <button data-filter="web">Web</button>
+      <button data-filter="ml">ML</button>
+    </div>
+    <div class="projects">
+      <div class="project" data-tags="web">
+        <h4>Portfolio Website</h4>
+        <p>A personal responsive portfolio built with HTML, CSS, and JS.</p>
+      </div>
+      <div class="project" data-tags="ml">
+        <h4>Parking Slot Booking</h4>
+        <p>Smart parking system with real-time booking layout.</p>
+      </div>
+      <div class="project" data-tags="web ml">
+        <h4>AI Chatbot</h4>
+        <p>A chatbot integrating ML concepts for natural conversation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <h3>Connect with Me</h3>
+    <div class="socials">
+      <a class="social" href="https://github.com/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"><p>GitHub</p></a>
+      <a class="social" href="https://www.linkedin.com/in/hari-haran-699134316" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn"><p>LinkedIn</p></a>
+      <a class="social" href="https://www.instagram.com/black._.devil._.93" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram"><p>Instagram</p></a>
+      <a class="social" href="mailto: hariharan86672@email.com"><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email"><p>Email</p></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Hariharan · Built with ❤</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+    });
+
+    // Reveal on Scroll
+    const reveals = document.querySelectorAll(".reveal");
+    const revealOnScroll = () => {
+      reveals.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) {
+          el.classList.add("visible");
+        }
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // Project Filter
+    const filterBtns = document.querySelectorAll("[data-filter]");
+    const projects = document.querySelectorAll(".project");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tag = btn.dataset.filter;
+        projects.forEach(card => {
+          card.style.display = (tag === "all" || card.dataset.tags.includes(tag)) ? "block" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
